@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Varejo Consultoria - Plano de Negócio</title>
+    <!-- Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f1f5f9;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .tab-button.active {
+            background-color: #0f172a;
+            color: white;
+            border-color: #0f172a;
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen">
+
+    <div class="max-w-7xl mx-auto p-4 md:p-12">
+        <!-- Cabeçalho -->
+        <header class="mb-12 flex flex-col md:flex-row items-center justify-between gap-8 bg-white p-8 rounded-[2rem] shadow-xl border border-slate-200">
+            <div class="flex items-center gap-6">
+                <div class="bg-slate-900 p-5 rounded-2xl text-white shadow-2xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </div>
+                <div class="text-left">
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-none">Elite Varejo Consultoria</h1>
+                    <p class="text-slate-500 mt-2 text-lg font-medium">Plano de Negócio</p>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <span class="bg-slate-100 text-slate-700 px-6 py-3 rounded-2xl text-sm font-bold uppercase tracking-widest border border-slate-200">
+                    Documento Estratégico
+                </span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Menu Lateral -->
+            <nav class="lg:col-span-4 flex flex-col gap-4" id="tab-menu">
+                <button onclick="showTab(0)" class="tab-button active w-full flex items-center gap-4 p-6 rounded-3xl transition-all duration-300 border text-left bg-white text-slate-600 border-slate-200 hover:border-slate-400">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-black uppercase tracking-widest opacity-40 mb-1">Início</span>
+                        <span class="text-base font-bold tracking-tight">01. Resumo Executivo</span>
+                    </div>
+                </button>
+                <button onclick="showTab(1)" class="tab-button w-full flex items-center gap-4 p-6 rounded-3xl transition-all duration-300 border text-left bg-white text-slate-600 border-slate-200 hover:border-slate-400">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-black uppercase tracking-widest opacity-40 mb-1">O Que Fazemos</span>
+                        <span class="text-base font-bold tracking-tight">02. Definição dos Serviços</span>
+                    </div>
+                </button>
+                <button onclick="showTab(2)" class="tab-button w-full flex items-center gap-4 p-6 rounded-3xl transition-all duration-300 border text-left bg-white text-slate-600 border-slate-200 hover:border-slate-400">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-black uppercase tracking-widest opacity-40 mb-1">Mercado</span>
+                        <span class="text-base font-bold tracking-tight">03. Público e Análise</span>
+                    </div>
+                </button>
+                <button onclick="showTab(3)" class="tab-button w-full flex items-center gap-4 p-6 rounded-3xl transition-all duration-300 border text-left bg-white text-slate-600 border-slate-200 hover:border-slate-400">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-black uppercase tracking-widest opacity-40 mb-1">Financeiro</span>
+                        <span class="text-base font-bold tracking-tight">04. Receita e Captação</span>
+                    </div>
+                </button>
+                <button onclick="showTab(4)" class="tab-button w-full flex items-center gap-4 p-6 rounded-3xl transition-all duration-300 border text-left bg-white text-slate-600 border-slate-200 hover:border-slate-400">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-black uppercase tracking-widest opacity-40 mb-1">Comunicação</span>
+                        <span class="text-base font-bold tracking-tight">05. Estratégia de Marketing</span>
+                    </div>
+                </button>
+                <button onclick="showTab(5)" class="tab-button w-full flex items-center gap-4 p-6 rounded-3xl transition-all duration-300 border text-left bg-white text-slate-600 border-slate-200 hover:border-slate-400">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-black uppercase tracking-widest opacity-40 mb-1">Time</span>
+                        <span class="text-base font-bold tracking-tight">06. Estrutura Operacional</span>
+                    </div>
+                </button>
+                <button onclick="showTab(6)" class="tab-button w-full flex items-center gap-4 p-6 rounded-3xl transition-all duration-300 border text-left bg-white text-slate-600 border-slate-200 hover:border-slate-400">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-black uppercase tracking-widest opacity-40 mb-1">Diferenciais</span>
+                        <span class="text-base font-bold tracking-tight">07. Vantagem Competitiva</span>
+                    </div>
+                </button>
+            </nav>
+
+            <!-- Área de Conteúdo -->
+            <main class="lg:col-span-8 bg-white rounded-[3rem] shadow-2xl p-10 md:p-16 min-h-[700px] border border-slate-100 relative">
+                
+                <div id="tab-contents">
+                    
+                    <!-- 1. Resumo -->
+                    <div class="tab-content active" id="content-0">
+                        <h2 class="text-4xl font-black text-slate-900 mb-8 tracking-tighter">Resumo Executivo</h2>
+                        <div class="space-y-8">
+                            <div class="bg-slate-900 text-white p-10 rounded-[2.5rem] shadow-2xl">
+                                <h3 class="text-2xl font-bold mb-4">Elite Varejo Consultoria</h3>
+                                <p class="text-slate-300 text-xl leading-relaxed font-light">
+                                    Aplicando a inteligência de mercado e o poder de negociação das grandes redes no varejo regional.
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100">
+                                    <h4 class="font-bold text-slate-900 mb-3 text-lg">Conceito do Negócio</h4>
+                                    <p class="text-slate-600 leading-relaxed">Profissionalização da gestão comercial do varejo supermercadista para redes que buscam eficiência operacional e financeira.</p>
+                                </div>
+                                <div class="p-8 bg-slate-50 rounded-3xl border border-slate-100">
+                                    <h4 class="font-bold text-slate-900 mb-3 text-lg">Foco de Atuação</h4>
+                                    <p class="text-slate-600 leading-relaxed">Otimização de processos de compra, precificação e gestão de dados para maximizar a rentabilidade líquida.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Serviços -->
+                    <div class="tab-content" id="content-1">
+                        <h2 class="text-4xl font-black text-slate-900 mb-8 tracking-tighter text-left">Nossos Serviços</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                            <div class="p-8 bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:shadow-xl transition-all">
+                                <div class="w-12 h-12 bg-indigo-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                </div>
+                                <h4 class="font-extrabold text-slate-900 text-xl mb-3">Diagnóstico Estratégico</h4>
+                                <p class="text-slate-500 leading-relaxed">Auditoria completa de processos operacionais e financeiros para identificar e estancar fugas de capital no dia a dia.</p>
+                            </div>
+                            <div class="p-8 bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:shadow-xl transition-all">
+                                <div class="w-12 h-12 bg-amber-500 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/></svg>
+                                </div>
+                                <h4 class="font-extrabold text-slate-900 text-xl mb-3">Negociação & Compras</h4>
+                                <p class="text-slate-500 leading-relaxed">Revisão do processo de compra e apoio em negociações estratégicas para ganho de margem bruta na origem.</p>
+                            </div>
+                            <div class="p-8 bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:shadow-xl transition-all">
+                                <div class="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                                </div>
+                                <h4 class="font-extrabold text-slate-900 text-xl mb-3">Inteligência Comercial</h4>
+                                <p class="text-slate-500 leading-relaxed">Implementação de precificação dinâmica, gestão de categorias (GC) e análise de mix de produtos.</p>
+                            </div>
+                            <div class="p-8 bg-white border border-slate-100 rounded-[2rem] shadow-sm hover:shadow-xl transition-all">
+                                <div class="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                </div>
+                                <h4 class="font-extrabold text-slate-900 text-xl mb-3">Treinamento Gerencial</h4>
+                                <p class="text-slate-500 leading-relaxed">Capacitação focada em gestão de estoque, controle de ruptura e indicadores de performance (KPIs).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Mercado -->
+                    <div class="tab-content" id="content-2">
+                        <h2 class="text-4xl font-black text-slate-900 mb-8 tracking-tighter text-left">Público e Análise</h2>
+                        <div class="space-y-8 text-left">
+                            <div class="bg-slate-50 p-10 rounded-[2.5rem] border border-slate-200">
+                                <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                                    Perfil do Cliente
+                                </h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                                        <p class="font-bold text-slate-900">Dimensão</p>
+                                        <p class="text-slate-500">Redes regionais de 1 a 4 lojas.</p>
+                                    </div>
+                                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                                        <p class="font-bold text-slate-900">Faturamento</p>
+                                        <p class="text-slate-500">De R$ 1,5M a R$ 8M/mês.</p>
+                                    </div>
+                                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                                        <p class="font-bold text-slate-900">Região</p>
+                                        <p class="text-slate-500">Sul de Santa Catarina e arredores.</p>
+                                    </div>
+                                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                                        <p class="font-bold text-slate-900">Necessidade</p>
+                                        <p class="text-slate-500">Busca por profissionalização da gestão.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-8 border border-amber-200 bg-amber-50 rounded-3xl">
+                                <h4 class="font-bold text-amber-900 mb-2">Desafio do Mercado</h4>
+                                <p class="text-amber-800 leading-relaxed">
+                                    Varejistas regionais sofrem com a ruptura de estoque e compras ineficientes, perdendo em média de 3% a 7% do faturamento potencial por falhas de gestão comercial e dados.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Financeiro -->
+                    <div class="tab-content" id="content-3">
+                        <h2 class="text-4xl font-black text-slate-900 mb-8 tracking-tighter text-left">Receita e Captação</h2>
+                        <div class="space-y-8 text-left">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="p-8 bg-white border border-slate-100 rounded-3xl shadow-sm">
+                                    <h5 class="font-bold text-slate-900 text-xl mb-4">Modelo de Receita</h5>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start gap-3">
+                                            <div class="p-1 bg-blue-100 rounded text-blue-700"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                            <div><p class="font-bold text-sm">Honorário Mensal</p><p class="text-xs text-slate-500">Suporte fixo de gestão e BI.</p></div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <div class="p-1 bg-blue-100 rounded text-blue-700"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                            <div><p class="font-bold text-sm">Taxa de Sucesso</p><p class="text-xs text-slate-500">% sobre o ganho de margem líquida.</p></div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="p-8 bg-white border border-slate-100 rounded-3xl shadow-sm">
+                                    <h5 class="font-bold text-slate-900 text-xl mb-4">Projetos Pontuais</h5>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start gap-3">
+                                            <div class="p-1 bg-slate-100 rounded text-slate-600"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                            <div><p class="font-bold text-sm">Diagnóstico Inicial</p></div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <div class="p-1 bg-slate-100 rounded text-slate-600"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                            <div><p class="font-bold text-sm">Gestão de Ruptura e Estoque</p></div>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <div class="p-1 bg-slate-100 rounded text-slate-600"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                            <div><p class="font-bold text-sm">Implementação de JBP</p></div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="p-8 bg-slate-900 text-white rounded-[2rem] text-center">
+                                <h4 class="font-bold text-xl mb-2">Meta de Aquisição</h4>
+                                <p class="text-slate-400">Ativação de 6 redes parceiras nos primeiros 12 meses através de indicações diretas da indústria.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Marketing -->
+                    <div class="tab-content" id="content-4">
+                        <h2 class="text-4xl font-black text-slate-900 mb-8 tracking-tighter text-left">Estratégia de Marketing</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                            <div class="p-8 bg-white border border-slate-200 rounded-[2.5rem] shadow-sm">
+                                <h4 class="font-extrabold text-blue-600 text-xl mb-4 underline decoration-blue-200 decoration-4">Networking Ativo</h4>
+                                <p class="text-slate-600 leading-relaxed mb-6">
+                                    Contatos estratégicos na indústria podem indicar nossa consultoria para redes menores que apresentam dificuldades operacionais ou de giro de produto.
+                                </p>
+                            </div>
+                            <div class="p-8 bg-white border border-slate-200 rounded-[2.5rem] shadow-sm text-left">
+                                <h4 class="font-extrabold text-blue-600 text-xl mb-4 underline decoration-blue-200 decoration-4">Autoridade LinkedIn</h4>
+                                <p class="text-slate-600 leading-relaxed mb-6">
+                                    Publicação de conteúdos técnicos sobre "Eficiência das Gigantes aplicada ao Varejo Regional" para atração de decisores.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Operacional -->
+                    <div class="tab-content" id="content-5">
+                        <h2 class="text-4xl font-black text-slate-900 mb-8 tracking-tighter text-left">Estrutura Operacional</h2>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-8 p-8 bg-white border border-slate-100 rounded-[2rem] shadow-md text-left">
+                                <div class="w-16 h-16 bg-slate-900 text-white rounded-2xl flex items-center justify-center font-bold text-2xl shadow-xl shrink-0">C1</div>
+                                <div><p class="font-bold text-slate-900 text-xl leading-tight">Sócio Comercial 1</p><p class="text-sm text-slate-500 mt-1 uppercase tracking-widest font-bold">Estratégia, Parceria e Expansão</p></div>
+                            </div>
+                            <div class="flex items-center gap-8 p-8 bg-white border border-slate-100 rounded-[2rem] shadow-md text-left">
+                                <div class="w-16 h-16 bg-slate-900 text-white rounded-2xl flex items-center justify-center font-bold text-2xl shadow-xl shrink-0">C2</div>
+                                <div><p class="font-bold text-slate-900 text-xl leading-tight">Sócio Comercial 2</p><p class="text-sm text-slate-500 mt-1 uppercase tracking-widest font-bold">Negociação, Processo de Compra e Comercial</p></div>
+                            </div>
+                            <div class="flex items-center gap-8 p-8 bg-white border border-slate-100 rounded-[2rem] shadow-md text-left">
+                                <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-bold text-2xl shadow-xl shrink-0">D1</div>
+                                <div><p class="font-bold text-slate-900 text-xl leading-tight">Especialista de Inteligência</p><p class="text-sm text-slate-500 mt-1 uppercase tracking-widest font-bold">Precificação, Margens e BI</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. Diferencial -->
+                    <div class="tab-content" id="content-6">
+                        <h2 class="text-4xl font-black text-slate-900 mb-8 tracking-tighter text-left">Vantagem Competitiva</h2>
+                        <div class="p-12 bg-slate-900 text-white rounded-[3.5rem] shadow-2xl relative overflow-hidden text-left">
+                            <div class="relative z-10">
+                                <h3 class="text-3xl font-black mb-12 border-b border-slate-700 pb-4">Porque a Elite Varejo?</h3>
+                                <div class="space-y-12">
+                                    <div class="flex gap-8 group">
+                                        <div class="bg-white/10 p-5 rounded-2xl h-fit font-bold text-2xl group-hover:bg-white/20 transition-all">01</div>
+                                        <div>
+                                            <p class="font-bold text-xl mb-2 text-white">Know-how de Elite</p>
+                                            <p class="text-slate-400 text-lg leading-relaxed">Viemos de uma rede Top 30. Sabemos como os gigantes negociam e operam, e traduzimos isso para o varejista regional.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-8 group">
+                                        <div class="bg-white/10 p-5 rounded-2xl h-fit font-bold text-2xl group-hover:bg-white/20 transition-all">02</div>
+                                        <div>
+                                            <p class="font-bold text-xl mb-2 text-white">Foco na Rentabilidade Líquida</p>
+                                            <p class="text-slate-400 text-lg leading-relaxed">O sucesso está amarrado ao lucro do cliente. Reduzimos perdas e otimizamos o comercial para gerar caixa imediato.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-8 group">
+                                        <div class="bg-white/10 p-5 rounded-2xl h-fit font-bold text-2xl group-hover:bg-white/20 transition-all">03</div>
+                                        <div>
+                                            <p class="font-bold text-xl mb-2 text-white">Visão Comercial + Dados</p>
+                                            <p class="text-slate-400 text-lg leading-relaxed">Não entregamos apenas relatórios. Entregamos execução comercial baseada em dados reais de margem e precificação.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- JavaScript para Lógica de Abas -->
+    <script>
+        function showTab(index) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(`content-${index}`).classList.add('active');
+            buttons[index].classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
